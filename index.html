@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Palash Kuchroo</title>
+  <meta name="description" content="Palash Kuchroo builds robots, firmware and web products. CSE (AI & ML) at MAIT Delhi, class of 2028. Open to software, web and embedded internships.">
+  <meta name="theme-color" content="#10161a">
+  <meta property="og:title" content="Palash Kuchroo">
+  <meta property="og:description" content="Robots, firmware and web products. CSE (AI & ML) at MAIT Delhi.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://palashkuchroo.github.io/">
+  <meta property="og:image" content="https://palashkuchroo.github.io/media/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="mark" href="#top" aria-label="Palash Kuchroo, back to top">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21c0-6 3-8 7-9s7-4 7-10" /><circle cx="12" cy="12" r="2.4" /></svg>
+        Palash Kuchroo
+      </a>
+      <nav aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#path">Path</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cv" href="media/Palash-Kuchroo-Resume.pdf" download>Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <h1 id="hero-title">Palash<br>Kuchroo</h1>
+        <p class="lede">I build robots, firmware and web products, and I ship them.</p>
+        <p class="intro">
+          CSE (AI&nbsp;&amp;&nbsp;ML) student at MAIT, Delhi, graduating 2028. Web development intern at
+          Softechmochan this summer. My work goes from Next.js front ends and APIs to OpenCV, ROS&nbsp;2
+          robots and ESP32 flight firmware.
+        </p>
+        <div class="cta">
+          <a class="btn btn-main" href="media/Palash-Kuchroo-Resume.pdf" download>Download resume</a>
+          <a class="btn" href="mailto:palashkuchroo@gmail.com">Email me</a>
+        </div>
+        <p class="avail">Gurugram, India. Open to software, web and embedded internships, remote or in person.</p>
+      </div>
+
+      <figure class="rig">
+        <div class="rig-screen">
+          <canvas id="lf" role="img" aria-label="Live line follower debug view. A white track scrolls past; the outlined region of interest, its centroid and the steering error are drawn over it."></canvas>
+        </div>
+        <div class="rig-bar">
+          <figcaption>Line follower debug view. Drag across it to bend the track and watch the PID pull the robot back.</figcaption>
+          <div class="rig-ctl">
+            <button type="button" data-bend="-1">Bend left</button>
+            <button type="button" data-bend="1">Bend right</button>
+            <button type="button" id="lf-pause" aria-pressed="false">Pause</button>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section id="work" class="work wrap" aria-labelledby="work-title">
+      <div class="sec-head">
+        <h2 id="work-title">Selected work</h2>
+        <p>Seven projects across hardware, vision and the web. Most are live or have code you can read.</p>
+      </div>
+
+      <article class="proj">
+        <div class="meta">
+          <p class="kind">Web product</p>
+          <p>2026, team of three</p>
+          <p class="stack">Next.js, JavaScript, Redis (Upstash), Playwright, Vercel</p>
+        </div>
+        <div class="body">
+          <h3>Weblyy</h3>
+          <p class="sum">An AI website assistant for small businesses. Paste a business website and get a readiness score, a chat assistant and a lead inbox.</p>
+          <ul>
+            <li>Crawls the site in a headless browser and scores how ready it is for customers and AI search.</li>
+            <li>The chat assistant answers from the site's own pages. If one model provider fails it falls over to the next: Groq, OpenRouter, Gemini, then plain rules.</li>
+            <li>Leads and refund requests go to a Google Sheet and to the owner's email.</li>
+          </ul>
+          <p class="links"><a href="https://weblyy.vercel.app">Live site</a><a href="https://github.com/palashkuchroo/Weblyy-1.0">Code</a></p>
+        </div>
+        <a class="media" href="https://weblyy.vercel.app" tabindex="-1" aria-hidden="true">
+          <img src="media/weblyy.jpg" alt="" width="1200" height="750" loading="lazy">
+        </a>
+      </article>
+
+      <article class="proj">
+        <div class="meta">
+          <p class="kind">Hardware</p>
+          <p>2026, personal project</p>
+          <p class="stack">ESP32, MPU6050, C++, FreeRTOS, Kotlin, Jetpack Compose</p>
+        </div>
+        <div class="body">
+          <h3>ESP32 quadcopter</h3>
+          <p class="sum">A brushed 1S drone with flight firmware I wrote myself, plus an Android app to fly it.</p>
+          <ul>
+            <li>250&nbsp;Hz angle-mode PID loop runs as a FreeRTOS task pinned to its own core, with an X mixer, a crash cut at 60° and a failsafe that ramps the motors down when the link drops.</li>
+            <li>The phone app has two touch sticks, live roll and pitch, and PID gains you can tune in flight.</li>
+            <li>Logged every restart to flash. That showed brownouts under throttle and motor vibration in the IMU. Bulk capacitors and filtering fixed the first; vibration mounting is next.</li>
+          </ul>
+          <p class="status">First liftoff in October 2026. Now tuning for a stable hover.</p>
+        </div>
+        <div class="media media-video">
+          <video src="media/drone.mp4" poster="media/drone-poster.jpg" muted loop playsinline preload="metadata" aria-label="The quadcopter lifting off a tiled floor"></video>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="meta">
+          <p class="kind">Data and maps</p>
+          <p>2026, team project</p>
+          <p class="stack">Python, Streamlit, JavaScript, NASA FIRMS, OpenStreetMap</p>
+        </div>
+        <div class="body">
+          <h3>FireWatch</h3>
+          <p class="sum">Screens NASA satellite heat alerts against mapped industrial sites and ranks the ones that need a ground visit.</p>
+          <ul>
+            <li>Three rules anyone can check, no black-box model: within 3&nbsp;km of industry, seen on 3 or more days, confidence 85% or higher.</li>
+            <li>An 11-page site with live maps, region analysis, incident routing and report export, plus a Streamlit dashboard.</li>
+          </ul>
+          <p class="links"><a href="https://github.com/palashkuchroo/firewatch">Code</a></p>
+        </div>
+        <a class="media" href="https://github.com/palashkuchroo/firewatch" tabindex="-1" aria-hidden="true">
+          <img src="media/firewatch.jpg" alt="" width="1200" height="750" loading="lazy">
+        </a>
+      </article>
+
+      <article class="proj">
+        <div class="meta">
+          <p class="kind">Robotics and vision</p>
+          <p>2026, IARC</p>
+          <p class="stack">Python, OpenCV, NumPy</p>
+        </div>
+        <div class="body">
+          <h3>Vision line follower</h3>
+          <p class="sum">An OpenCV pipeline and simulator for the IARC 2026 line follower. The view at the top of this page is a small version of its debug screen.</p>
+          <ul>
+            <li>Finds the track in every frame, turns its position into a steering error and steers with PID.</li>
+            <li>Tuned in the simulator with a live debug view before it went on the real robot. Built the robot at the IIT Kanpur hackathon in March 2026.</li>
+          </ul>
+          <p class="links"><a href="https://github.com/palashkuchroo/iarc2026-line-follower-simulator">Code</a></p>
+        </div>
+        <div class="media media-flow">
+          <ol class="flow" aria-label="Vision pipeline, in order">
+            <li>Camera frame</li>
+            <li>Gaussian blur</li>
+            <li>Otsu threshold</li>
+            <li>Morphology</li>
+            <li>Contours</li>
+            <li>Moments, centroid</li>
+            <li>PID steering</li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="meta">
+          <p class="kind">Game</p>
+          <p>2026, NSUT hackathon</p>
+          <p class="stack">React, Vite, matter-js, PeerJS, Capacitor</p>
+        </div>
+        <div class="body">
+          <h3>Somewhere</h3>
+          <p class="sum">A three-player co-op escape game built in 24 hours for the theme Bridge the Gap. Everyone has a different power and nobody escapes alone.</p>
+          <ul>
+            <li>The Sketcher draws, and the drawing becomes a physics object: a bridge, a cover, a ramp.</li>
+            <li>The Singer sings a line to open melody-locked doors. Pitch is matched with dynamic time warping.</li>
+            <li>The Oracle sees the hidden lava and can only talk. Phones connect peer to peer; there is an Android build too.</li>
+          </ul>
+          <p class="links"><a href="https://somewhere-game.vercel.app">Play it</a></p>
+        </div>
+        <a class="media" href="https://somewhere-game.vercel.app" tabindex="-1" aria-hidden="true">
+          <img src="media/somewhere.jpg" alt="" width="1200" height="750" loading="lazy">
+        </a>
+      </article>
+
+      <article class="proj">
+        <div class="meta">
+          <p class="kind">App</p>
+          <p>2026</p>
+          <p class="stack">HTML, CSS, JavaScript, Android WebView</p>
+        </div>
+        <div class="body">
+          <h3>Kampus</h3>
+          <p class="sum">A campus app for students and teachers: attendance, timetable, circulars and documents, as a web app and an Android app.</p>
+          <ul>
+            <li>Two-pass camera attendance with face matching on the teacher's side.</li>
+            <li>A rotating signed QR ID pass that verifies offline, with my own QR encoder.</li>
+            <li>A library tied to the ID pass, and branch polls that escalate at 15 votes or 50%.</li>
+          </ul>
+          <p class="status">Code is private. Demo on request.</p>
+        </div>
+        <div class="media media-tall">
+          <img src="media/kampus.jpg" alt="" width="420" height="860" loading="lazy">
+        </div>
+      </article>
+
+      <article class="proj proj-small">
+        <div class="meta">
+          <p class="kind">Developer tool</p>
+          <p>2026, SE lab project</p>
+          <p class="stack">TypeScript, Node.js, GitHub API</p>
+        </div>
+        <div class="body">
+          <h3>AI Repo Assistant</h3>
+          <p class="sum">Paste a GitHub repo and get a plain-language report: tech stack, folder structure, what has been built and how to run it. Then ask questions about the code. Started as a software engineering lab file (SRS, DFD, ER and use-case diagrams) and grew into a working app.</p>
+          <p class="links"><a href="https://github.com/palashkuchroo/ai-repo-assistant">Code</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section id="experience" class="exp wrap" aria-labelledby="exp-title">
+      <div class="sec-head">
+        <h2 id="exp-title">Experience</h2>
+      </div>
+      <article class="job">
+        <div class="meta">
+          <p class="kind">Jun to Jul 2026</p>
+          <p>Remote</p>
+        </div>
+        <div class="body">
+          <h3>Web development intern, Softechmochan Technologies</h3>
+          <p class="sum">Owned key modules of KP Startups Biz, a business directory, across front end and back end. Reported directly to the mentor.</p>
+          <ul>
+            <li>Redesigned Search Businesses end to end: the search interface and the backend logic behind results.</li>
+            <li>Rebuilt Popular Categories and restructured its category data so the directory is quicker to browse.</li>
+            <li>Built the chatbot's query handling and its backend request and response flow.</li>
+            <li>Made the site fully responsive, fixed front-end and back-end issues, and ran final testing and integration.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="tools wrap" aria-labelledby="tools-title">
+      <div class="sec-head">
+        <h2 id="tools-title">Toolbox</h2>
+      </div>
+      <dl class="toolgrid">
+        <div><dt>Languages</dt><dd>Python, C++, JavaScript, SQL, C, PHP (basic)</dd></div>
+        <div><dt>Web</dt><dd>HTML, CSS, Next.js, React, Node.js, REST APIs, responsive design, Vercel</dd></div>
+        <div><dt>AI and ML</dt><dd>ML fundamentals, LLM integration (Groq, Gemini), prompt design, speech recognition</dd></div>
+        <div><dt>Computer vision</dt><dd>OpenCV, NumPy, thresholding, contour detection, morphology, real-time video</dd></div>
+        <div><dt>Robotics and embedded</dt><dd>ROS&nbsp;2, ESP32, Arduino, FreeRTOS, I2C, UART, sensor interfacing, PID control</dd></div>
+        <div><dt>Tools</dt><dd>Git, GitHub, Linux, VS Code, Streamlit, Playwright</dd></div>
+      </dl>
+    </section>
+
+    <section id="path" class="path wrap" aria-labelledby="path-title">
+      <div class="sec-head">
+        <h2 id="path-title">Path so far</h2>
+        <p>Newest first.</p>
+      </div>
+      <ol class="timeline">
+        <li><time>Jun 2026</time><div><h3>Web development internship</h3><p>Softechmochan Technologies, two months on KP Startups Biz.</p></div></li>
+        <li><time>Mar 2026</time><div><h3>Hackathon, IIT Kanpur</h3><p>Built a line follower robot.</p></div></li>
+        <li><time>Jan 2026</time><div><h3>Hackathon, Delhi Technological University</h3><p>Built a chat tool that flags fake job and internship offers.</p></div></li>
+        <li><time>Sep 2025</time><div><h3>Joined BYTE, the tech club at MAIT</h3><p>Image-processing projects with OpenCV, and front-end work for the club.</p></div></li>
+        <li><time>Aug 2025</time><div><h3>Joined ATOM, the mechatronics society at MAIT</h3><p>ROS&nbsp;2 and embedded work on the society's robots: sensor integration and real-time control.</p></div></li>
+        <li><time>2024</time><div><h3>B.Tech, CSE (AI &amp; ML), Maharaja Agrasen Institute of Technology</h3><p>Delhi, 2024 to 2028.</p></div></li>
+        <li><time>2024</time><div><h3>Class XII (PCM), Delhi Public School, Sushant Lok</h3><p>JEE Main 96.33 percentile. 3rd place at Tinkerfest 2024, DAV Public School, Gurugram.</p></div></li>
+        <li><time>School</time><div><h3>Head of Robotics, nCrypt</h3><p>Led the school robotics team, built competition robots and ran IoT and automation workshops for juniors. 1st place at Robowars, Exun 2022.</p></div></li>
+      </ol>
+    </section>
+
+    <section id="contact" class="contact wrap" aria-labelledby="contact-title">
+      <h2 id="contact-title">Hiring for an internship in software, web or embedded? Write to me.</h2>
+      <a class="mail" href="mailto:palashkuchroo@gmail.com">palashkuchroo@gmail.com</a>
+      <ul class="elsewhere">
+        <li><a href="https://github.com/palashkuchroo">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/palash-kuchroo-6a42a7221/">LinkedIn</a></li>
+        <li><a href="media/Palash-Kuchroo-Resume.pdf" download>Resume (PDF)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <p>Palash Kuchroo, <span id="yr">2026</span>.</p>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
