@@ -257,3 +257,5 @@ a.media:hover img { transform: scale(1.015); }
   .media-tall { aspect-ratio: 4 / 4.4; }
   .rig-screen { aspect-ratio: 4 / 4.2; }
 }
+
+.proj code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.88em; padding: 0.05em 0.35em; border-radius: 4px; background: rgba(255,255,255,0.07); }

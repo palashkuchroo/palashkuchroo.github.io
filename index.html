@@ -72,7 +72,7 @@
     <section id="work" class="work wrap" aria-labelledby="work-title">
       <div class="sec-head">
         <h2 id="work-title">Selected work</h2>
-        <p>Seven projects across hardware, vision and the web. Most are live or have code you can read.</p>
+        <p>Ten projects across hardware, vision, AI agents, open source and the web. Most are live or have code you can read.</p>
       </div>
 
       <article class="proj">
@@ -93,6 +93,27 @@
         </div>
         <a class="media" href="https://weblyy.vercel.app" tabindex="-1" aria-hidden="true">
           <img src="media/weblyy.jpg" alt="" width="1200" height="750" loading="lazy">
+        </a>
+      </article>
+
+      <article class="proj">
+        <div class="meta">
+          <p class="kind">AI agent</p>
+          <p>Dec 2026, personal project</p>
+          <p class="stack">Python, OpenAI SDK, Groq (gpt-oss-120b), Traccia, OpenTelemetry, Vercel</p>
+        </div>
+        <div class="body">
+          <h3>Salon booking agent</h3>
+          <p class="sum">A front-desk AI agent for a salon that checks prices and free slots, books appointments and hands refunds to a person. Every LLM call and tool call is traced with Traccia.</p>
+          <ul>
+            <li>Four tools and a step loop with a hard cap. The chat runs on Vercel with no server state: the browser keeps the chat and the bookings.</li>
+            <li>The traces showed the model inventing a customer name ("alex") to complete a booking. A tool-permission guardrail now blocks any name the customer did not type.</li>
+            <li>Seven test chats scored with Traccia evals, 7 of 7 passing. The traces also showed where the time goes: LLM round trips, not tools.</li>
+          </ul>
+          <p class="links"><a href="https://traccia-salon-agent.vercel.app">Try it live</a><a href="https://github.com/palashkuchroo/traccia-salon-agent">Code</a></p>
+        </div>
+        <a class="media" href="https://traccia-salon-agent.vercel.app" tabindex="-1" aria-hidden="true">
+          <img src="media/salon-agent.jpg" alt="" width="1200" height="750" loading="lazy">
         </a>
       </article>
 
@@ -130,9 +151,9 @@
             <li>Three rules anyone can check, no black-box model: within 3&nbsp;km of industry, seen on 3 or more days, confidence 85% or higher.</li>
             <li>An 11-page site with live maps, region analysis, incident routing and report export, plus a Streamlit dashboard.</li>
           </ul>
-          <p class="links"><a href="https://github.com/palashkuchroo/firewatch">Code</a></p>
+          <p class="links"><a href="https://palashkuchroo.github.io/firewatch/">Live site</a><a href="https://github.com/palashkuchroo/firewatch">Code</a></p>
         </div>
-        <a class="media" href="https://github.com/palashkuchroo/firewatch" tabindex="-1" aria-hidden="true">
+        <a class="media" href="https://palashkuchroo.github.io/firewatch/" tabindex="-1" aria-hidden="true">
           <img src="media/firewatch.jpg" alt="" width="1200" height="750" loading="lazy">
         </a>
       </article>
@@ -150,7 +171,7 @@
             <li>Finds the track in every frame, turns its position into a steering error and steers with PID.</li>
             <li>Tuned in the simulator with a live debug view before it went on the real robot. Built the robot at the IIT Kanpur hackathon in March 2026.</li>
           </ul>
-          <p class="links"><a href="https://github.com/palashkuchroo/iarc2026-line-follower-simulator">Code</a></p>
+          <p class="links"><a href="#top">Live demo, top of this page</a><a href="https://github.com/palashkuchroo/iarc2026-line-follower-simulator">Code</a></p>
         </div>
         <div class="media media-flow">
           <ol class="flow" aria-label="Vision pipeline, in order">
@@ -207,7 +228,7 @@
         </div>
       </article>
 
-      <article class="proj proj-small">
+      <article class="proj">
         <div class="meta">
           <p class="kind">Developer tool</p>
           <p>2026, SE lab project</p>
@@ -216,8 +237,52 @@
         <div class="body">
           <h3>AI Repo Assistant</h3>
           <p class="sum">Paste a GitHub repo and get a plain-language report: tech stack, folder structure, what has been built and how to run it. Then ask questions about the code. Started as a software engineering lab file (SRS, DFD, ER and use-case diagrams) and grew into a working app.</p>
+          <ul>
+            <li>Indexes the repo into a code graph of symbols and call and import edges. Answers come from lexical search plus graph traversal, with no vector database.</li>
+            <li>Nothing from an analysed repo is ever run. Works without an LLM key too, with extractive answers.</li>
+          </ul>
           <p class="links"><a href="https://github.com/palashkuchroo/ai-repo-assistant">Code</a></p>
         </div>
+        <a class="media" href="https://github.com/palashkuchroo/ai-repo-assistant" tabindex="-1" aria-hidden="true">
+          <img src="media/ai-repo-assistant.jpg" alt="" width="1200" height="750" loading="lazy">
+        </a>
+      </article>
+
+      <article class="proj">
+        <div class="meta">
+          <p class="kind">Open source</p>
+          <p>Dec 2026, Winter of Code Social</p>
+          <p class="stack">Next.js, TypeScript, Vitest</p>
+        </div>
+        <div class="body">
+          <h3>DevTrack: fix for the contact API</h3>
+          <p class="sum">Found that DevTrack's contact endpoint crashed with a 500 when the request body was valid JSON but not an object (<code>null</code> or <code>[]</code>). Opened the issue, got assigned, and sent a fix that returns a clean 400, with a test for both cases. Lint, type-check and all 4,476 tests pass.</p>
+          <p class="status">Merged into DevTrack in December 2026.</p>
+          <p class="links"><a href="https://github.com/Priyanshu-byte-coder/devtrack/pull/4487">Merged pull request</a><a href="https://github.com/Priyanshu-byte-coder/devtrack/issues/4486">Issue</a></p>
+        </div>
+        <a class="media" href="https://github.com/Priyanshu-byte-coder/devtrack/pull/4487" tabindex="-1" aria-hidden="true">
+          <img src="media/devtrack-pr.jpg" alt="" width="1200" height="750" loading="lazy">
+        </a>
+      </article>
+
+      <article class="proj">
+        <div class="meta">
+          <p class="kind">Automation</p>
+          <p>2026</p>
+          <p class="stack">Python, Playwright, Gemini, Gmail SMTP and IMAP</p>
+        </div>
+        <div class="body">
+          <h3>c2c-outreach</h3>
+          <p class="sum">Recruiter outreach on autopilot. It searches LinkedIn posts, pulls out recruiters and their emails, tailors a resume for each role and sends the mail through Gmail, with a review step before anything goes out. It also sends threaded follow-ups, checks replies over IMAP and exports an analytics report.</p>
+          <ul>
+            <li>The tailored resume is rejected if it adds a skill, number or job title the original does not have.</li>
+            <li>Test mode sends every mail to yourself first; nothing goes to a recruiter until you type SEND.</li>
+          </ul>
+          <p class="links"><a href="https://github.com/palashkuchroo/c2c-outreach">Code</a></p>
+        </div>
+        <a class="media" href="https://github.com/palashkuchroo/c2c-outreach" tabindex="-1" aria-hidden="true">
+          <img src="media/c2c-outreach.jpg" alt="" width="1200" height="750" loading="lazy">
+        </a>
       </article>
     </section>
 
@@ -250,7 +315,7 @@
       <dl class="toolgrid">
         <div><dt>Languages</dt><dd>Python, C++, JavaScript, SQL, C, PHP (basic)</dd></div>
         <div><dt>Web</dt><dd>HTML, CSS, Next.js, React, Node.js, REST APIs, responsive design, Vercel</dd></div>
-        <div><dt>AI and ML</dt><dd>ML fundamentals, LLM integration (Groq, Gemini), prompt design, speech recognition</dd></div>
+        <div><dt>AI and ML</dt><dd>ML fundamentals, LLM integration (Groq, Gemini), AI agents and tool calling, tracing and evals (Traccia, OpenTelemetry), prompt design, speech recognition</dd></div>
         <div><dt>Computer vision</dt><dd>OpenCV, NumPy, thresholding, contour detection, morphology, real-time video</dd></div>
         <div><dt>Robotics and embedded</dt><dd>ROS&nbsp;2, ESP32, Arduino, FreeRTOS, I2C, UART, sensor interfacing, PID control</dd></div>
         <div><dt>Tools</dt><dd>Git, GitHub, Linux, VS Code, Streamlit, Playwright</dd></div>
@@ -263,6 +328,7 @@
         <p>Newest first.</p>
       </div>
       <ol class="timeline">
+        <li><time>Dec 2026</time><div><h3>First open-source pull request</h3><p>Fixed a crash in DevTrack's contact API, merged, as a Winter of Code Social 2026 contributor.</p></div></li>
         <li><time>Jun 2026</time><div><h3>Web development internship</h3><p>Softechmochan Technologies, two months on KP Startups Biz.</p></div></li>
         <li><time>Mar 2026</time><div><h3>Hackathon, IIT Kanpur</h3><p>Built a line follower robot.</p></div></li>
         <li><time>Jan 2026</time><div><h3>Hackathon, Delhi Technological University</h3><p>Built a chat tool that flags fake job and internship offers.</p></div></li>
