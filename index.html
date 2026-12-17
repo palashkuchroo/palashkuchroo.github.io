@@ -273,16 +273,21 @@
         <div class="meta">
           <p class="kind">Open source</p>
           <p>Dec 2026, Winter of Code Social</p>
-          <p class="stack">Next.js, TypeScript, Vitest</p>
+          <p class="stack">Python, pytest, Next.js, TypeScript, node:test</p>
         </div>
         <div class="body">
-          <h3>DevTrack: fix for the contact API</h3>
-          <p class="sum">Found that DevTrack's contact endpoint crashed with a 500 when the request body was valid JSON but not an object (<code>null</code> or <code>[]</code>). Opened the issue, got assigned, and sent a fix that returns a clean 400, with a test for both cases. Lint, type-check and all 4,476 tests pass.</p>
-          <p class="status">Merged into DevTrack in December 2026.</p>
-          <p class="links"><a href="https://github.com/Priyanshu-byte-coder/devtrack/pull/4487">Merged pull request</a><a href="https://github.com/Priyanshu-byte-coder/devtrack/issues/4486">Issue</a></p>
+          <h3>Four merged pull requests</h3>
+          <p class="sum">Fixes, tests and docs for open-source projects, each one reviewed by the maintainers before merging.</p>
+          <ul>
+            <li><a href="https://github.com/traccia-ai/traccia-py/pull/81">Traccia</a>: an opt-in Unicode option so the text scorers match curly quotes and narrow spaces that models write. A reviewer found a double-prime case, which I fixed with a regression test.</li>
+            <li><a href="https://github.com/Santhosh-zeta/ColdGuard/pull/165">ColdGuard</a>: 20 golden scenario tests that check the vaccine use or discard decision against temperature profiles.</li>
+            <li><a href="https://github.com/srnsksyp/integra-ai/pull/143">Integra AI</a>: a testing guide for node:test and tsx, linked from the contributing guide.</li>
+            <li><a href="https://github.com/Priyanshu-byte-coder/devtrack/pull/4487">DevTrack</a>: the contact API returned a 500 for JSON that was not an object. Now it returns a clean 400, with tests.</li>
+          </ul>
+          <p class="status">All four merged in December 2026.</p>
         </div>
-        <a class="media" href="https://github.com/Priyanshu-byte-coder/devtrack/pull/4487" tabindex="-1" aria-hidden="true">
-          <img src="media/devtrack-pr.jpg" alt="" width="1200" height="750" loading="lazy">
+        <a class="media" href="https://github.com/traccia-ai/traccia-py/pull/81" tabindex="-1" aria-hidden="true">
+          <img src="media/open-source-prs.jpg" alt="" width="1200" height="750" loading="lazy">
         </a>
       </article>
 
@@ -349,7 +354,7 @@
         <p>Newest first.</p>
       </div>
       <ol class="timeline">
-        <li><time>Dec 2026</time><div><h3>First open-source pull request</h3><p>Fixed a crash in DevTrack's contact API, merged, as a Winter of Code Social 2026 contributor.</p></div></li>
+        <li><time>Dec 2026</time><div><h3>First open-source pull requests</h3><p>Four merged as a Winter of Code Social 2026 contributor: Traccia, ColdGuard, Integra AI and DevTrack.</p></div></li>
         <li><time>Jun 2026</time><div><h3>Web development internship</h3><p>Softechmochan Technologies, two months on KP Startups Biz.</p></div></li>
         <li><time>Mar 2026</time><div><h3>Hackathon, IIT Kanpur</h3><p>Built a line follower robot.</p></div></li>
         <li><time>Jan 2026</time><div><h3>Hackathon, Delhi Technological University</h3><p>Built a chat tool that flags fake job and internship offers.</p></div></li>
